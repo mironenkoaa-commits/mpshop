@@ -1,0 +1,100 @@
+<!-- Экран статистики: показатели и товары с низким остатком -->
+<UserControl x:Class="InternetMagazinElektroniki.Views.StatsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             mc:Ignorable="d"
+             d:DesignHeight="620" d:DesignWidth="900">
+
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="Styles.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
+
+    <Border Style="{StaticResource Card}">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <TextBlock Grid.Row="0" Text="Статистика магазина" FontSize="20" FontWeight="SemiBold"/>
+
+            <Grid Grid.Row="1" Margin="0,14,0,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="320"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- сводные показатели -->
+                <DockPanel Grid.Column="0" Margin="0,0,20,0">
+                    <Button DockPanel.Dock="Bottom" Content="Обновить" HorizontalAlignment="Left"
+                            Style="{StaticResource OutlineButton}"
+                            Margin="0,12,0,0" Command="{Binding RefreshCommand}"/>
+                    <TextBlock DockPanel.Dock="Bottom" Text="{Binding UpdatedAt}"
+                               Style="{StaticResource Muted}" Margin="0,12,0,0"/>
+
+                    <Grid VerticalAlignment="Top">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <TextBlock Grid.Row="0" Grid.Column="0" Text="Пользователей" Style="{StaticResource Muted}" Margin="0,6"/>
+                        <TextBlock Grid.Row="0" Grid.Column="1" Text="{Binding UsersCount}" FontSize="15" FontWeight="SemiBold"/>
+
+                        <TextBlock Grid.Row="1" Grid.Column="0" Text="Товаров в каталоге" Style="{StaticResource Muted}" Margin="0,6"/>
+                        <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding ProductsCount}" FontSize="15" FontWeight="SemiBold"/>
+
+                        <TextBlock Grid.Row="2" Grid.Column="0" Text="Заказов всего" Style="{StaticResource Muted}" Margin="0,6"/>
+                        <TextBlock Grid.Row="2" Grid.Column="1" Text="{Binding OrdersCount}" FontSize="15" FontWeight="SemiBold"/>
+
+                        <TextBlock Grid.Row="3" Grid.Column="0" Text="Заказов в работе" Style="{StaticResource Muted}" Margin="0,6"/>
+                        <TextBlock Grid.Row="3" Grid.Column="1" Text="{Binding ActiveCount}" FontSize="15" FontWeight="SemiBold"/>
+
+                        <TextBlock Grid.Row="4" Grid.Column="0" Text="Доставлено" Style="{StaticResource Muted}" Margin="0,6"/>
+                        <TextBlock Grid.Row="4" Grid.Column="1" Text="{Binding DeliveredCount}" FontSize="15" FontWeight="SemiBold"/>
+
+                        <TextBlock Grid.Row="5" Grid.Column="0" Text="Отменено" Style="{StaticResource Muted}" Margin="0,6"/>
+                        <TextBlock Grid.Row="5" Grid.Column="1" Text="{Binding CancelledCount}" FontSize="15" FontWeight="SemiBold"/>
+
+                        <TextBlock Grid.Row="6" Grid.Column="0" Text="Товаров с низким остатком" Style="{StaticResource Muted}" Margin="0,6"/>
+                        <TextBlock Grid.Row="6" Grid.Column="1" Text="{Binding LowStockCount}" FontSize="15" FontWeight="SemiBold"/>
+
+                        <TextBlock Grid.Row="7" Grid.Column="0" Text="Выручка (без отменённых)" Style="{StaticResource Muted}" Margin="0,6"/>
+                        <TextBlock Grid.Row="7" Grid.Column="1" Text="{Binding Revenue, StringFormat={}{0:N0} ₽}" FontSize="15" FontWeight="SemiBold"/>
+                    </Grid>
+                </DockPanel>
+
+                <!-- товары, которые заканчиваются -->
+                <DockPanel Grid.Column="1">
+                    <TextBlock DockPanel.Dock="Top" Text="Товары с остатком не более 3 шт."
+                               FontSize="13" FontWeight="SemiBold" Margin="0,0,0,8"/>
+                    <DataGrid ItemsSource="{Binding LowStock}" Style="{StaticResource Grid}"
+                              AlternationCount="2">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Название" Binding="{Binding Name}" Width="*"/>
+                            <DataGridTextColumn Header="Бренд" Binding="{Binding Brand}" Width="85"/>
+                            <DataGridTextColumn Header="Категория" Binding="{Binding CategoryName}" Width="110"/>
+                            <DataGridTextColumn Header="Остаток" Binding="{Binding Stock}" Width="65"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </DockPanel>
+            </Grid>
+        </Grid>
+    </Border>
+</UserControl>
